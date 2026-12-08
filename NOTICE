@@ -1,0 +1,22 @@
+Gladys Decent Espresso integration
+Copyright 2026 William Deren
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+It talks to Decaid, the open source app of Decent Espresso, on the user's own
+network, and through it to the Decent Espresso machine connected to it.
+Decent Espresso is a trademark of its owner; this integration is not
+affiliated with nor endorsed by Decent Espresso.
+
+Protocol knowledge
+------------------
+The REST routes, the WebSocket streams and their payloads come from the
+published API of Decaid (decentespresso/reaprime, GPL-3.0,
+https://github.com/decentespresso/reaprime): assets/api/rest_v1.yml,
+assets/api/websocket_v1.yml and doc/Api.md. Only facts about the protocol were
+taken; no code was copied from anywhere.
+
+Third-party runtime dependency
+------------------------------
+None besides @gladysassistant/integration-sdk (Apache-2.0): the WebSocket
+client is the one built into Node.js.

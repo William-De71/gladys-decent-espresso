@@ -1,0 +1,89 @@
+# Decent Espresso
+
+## Presentación
+
+Esta integración lleva su **cafetera Decent Espresso** (DE1, DE1+, DE1Pro, DE1XL, DE1XXL…) a Gladys. Sigue la máquina en directo (estado, temperaturas del grupo y del vapor, presión, báscula, depósito, perfil cargado), guarda el último shot (rendimiento, tiempo, presión máxima, motivo de parada, curva) y permite a sus escenas despertar la máquina, ponerla en reposo, cargar un perfil, tarar la báscula, detenerla y, si lo autoriza, iniciar un espresso, agua caliente, un enjuague o vapor.
+
+Usos típicos: despertar la máquina cuando suena su alarma para que esté caliente cuando baje, ponerla en reposo cuando la casa está vacía, recibir un mensaje cuando el depósito está vacío, registrar cada shot, mostrar la curva del último shot en el panel.
+
+Una máquina Decent se comunica por Bluetooth o USB con su tableta: Gladys la alcanza a través de **Decaid**, la app de código abierto de Decent Espresso (antes REA / Streamline Bridge), que publica una API REST y WebSocket en su red. Sin cuenta, sin nube.
+
+## Requisitos previos
+
+- Gladys Assistant 5.3.0 o posterior.
+- Una cafetera Decent Espresso conectada a Decaid, que funciona en su tableta o en un ordenador (Android, Linux, macOS, Windows), en la misma red que Gladys. Deje Decaid abierta: con la app cerrada o la tableta en reposo, Gladys no alcanza la máquina.
+- La dirección IP de la tableta u ordenador que ejecuta Decaid (en sus ajustes; una dirección fija en su router ayuda).
+- Opcional: una báscula conectada a Decaid (Decent Scale, Bookoo, Acaia…), para el peso y la tara.
+
+## Configuración
+
+1. **Dirección de Decaid**: la dirección IP de la tableta u ordenador, por ejemplo `192.168.1.40` (puerto 8080 si lo omite). Varias máquinas, cada una con su Decaid: direcciones separadas por comas. Decaid no se anuncia en la red: no hay búsqueda automática.
+2. **Permitir que salga agua**: desactivado por defecto. Gladys siempre puede despertar la máquina, ponerla en reposo, detenerla, tarar la báscula y cargar un perfil; un espresso, agua caliente, un enjuague o vapor hacen salir agua, por lo que necesitan este ajuste. Actívelo solo si prepara la taza, el café o la jarra antes de que sus escenas inicien la máquina.
+3. **Idioma de los textos**: el idioma de los nombres de las funciones y de los textos pasados a las escenas. Automático sigue el idioma del último widget mostrado.
+4. Pulse **Probar la conexión**: para cada Decaid muestra su versión, la máquina conectada, su estado, el número de perfiles y de shots, o por qué no responde.
+
+## Uso
+
+### Dispositivos
+
+Abra **Descubrir**: la máquina conectada a Decaid se convierte en un dispositivo de Gladys, con el nombre de su modelo («Decent DE1Pro»). El dispositivo aparece en cuanto Decaid ha visto la máquina; sigue propuesto cuando la máquina está apagada.
+
+| Función                  | Significado                                                                         |
+| ------------------------ | ----------------------------------------------------------------------------------- |
+| Estado                   | Lista, Calentando, Espresso, Agua caliente, Enjuague, Vapor, En reposo, Falta agua… |
+| Despierta                | Interruptor: encendido despierta la máquina, apagado la pone en reposo (sin agua)   |
+| Perfil cargado           | El perfil del próximo espresso                                                      |
+| Temperatura del grupo    | °C                                                                                  |
+| Temperatura del vapor    | °C                                                                                  |
+| Presión                  | bar, en directo durante un espresso                                                 |
+| Báscula (g)              | El peso en la báscula conectada a Decaid, al gramo                                  |
+| Nivel de agua (mm)       | La altura del agua en el depósito, tal como la mide la máquina                      |
+| Último shot (g)          | El rendimiento del último shot                                                      |
+| Duración del último shot | Segundos, desde la preinfusión hasta el final de la extracción                      |
+| Shots realizados         | El número de shots guardados por Decaid                                             |
+
+Mientras sale agua, los valores se envían cada 5 segundos; en reposo, cada minuto. Un cambio de estado se envía al instante.
+
+### Widgets del panel
+
+![Ilustración generada de los tres widgets: la máquina Decent con sus mosaicos, estado y botones, la curva del último shot y los perfiles de Decaid — no es una captura de pantalla](https://raw.githubusercontent.com/William-De71/gladys-decent-espresso/main/docs/assets/widgets.es.png)
+
+- **Máquina Decent**: temperatura del grupo (del vapor durante el vapor), presión y báscula, el estado, el perfil cargado, el depósito y el último shot; botones **Despertar** o **Dormir**, **Tarar** (con báscula), **Cargar perfil** (elegido en una lista) y **Espresso** (si está permitido, con confirmación) o **Detener** mientras sale agua.
+- **Último shot**: la curva del último shot (presión, caudal y peso; el peso se divide entre 10 para compartir la escala), su rendimiento, tiempo y presión máxima.
+- **Perfiles de espresso**: los perfiles de Decaid, el cargado primero, con su peso objetivo, número de pasos y autor, y un botón **Cargar perfil**.
+
+Cada widget puede vincularse a una máquina (ajuste «Máquina»); vacío, muestra la primera.
+
+### Escenas
+
+Disparadores:
+
+- **Shot iniciado**: empieza la preinfusión o la extracción.
+- **Shot terminado**: el shot ha terminado y Decaid lo ha guardado, con su perfil, rendimiento (g), tiempo (s), presión máxima (bar), motivo de parada (`targetWeight`, `targetVolume`, `appStop`, `machineEnded`…) y un resumen listo («Default: 36,4 g en 30 s, hasta 9,1 bar.»).
+- **Depósito vacío**: la máquina se detiene y pide agua.
+- **Error de la máquina**: la máquina indica un error, con su código (`errorTSensor`, `errorWLevel`…).
+- **Conexión perdida o recuperada**: Decaid deja de responder durante 90 segundos (app cerrada, tableta en reposo, Wi-Fi) o vuelve a responder.
+
+Acciones: **Despertar**, **Poner en reposo**, **Iniciar** (espresso, agua caliente, enjuague o vapor; requiere «Permitir que salga agua»), **Detener** (no hace nada en reposo), **Cargar un perfil** (por su título, o su comienzo), **Tarar la báscula** y **Leer el último shot** (para un mensaje o una respuesta de voz).
+
+Ejemplos:
+
+- Entre semana a las 6:30 → Despertar → Cargar el perfil «Default».
+- Cuando la casa se queda vacía → Poner en reposo.
+- Cuando el depósito está vacío → enviar «Llena el depósito de la cafetera» a su teléfono.
+- Cuando termina un shot → enviar `{{triggerEvent.data.summary}}` a su teléfono.
+
+### Transporte
+
+Solo local: la integración alcanza Decaid en el puerto 8080 de su red, la lee por su API REST y recibe sus flujos en directo por WebSocket (instantáneas de la máquina, niveles de agua, secuenciador de shots, báscula, dispositivos, workflow). La API de Decaid no tiene contraseña: cualquier persona de su red puede controlar la máquina, con o sin Gladys.
+
+## Solución de problemas
+
+- **«Escriba la dirección de la tableta o del ordenador que ejecuta Decaid»**: el campo de dirección está vacío.
+- **«Decaid no responde ahora»**: la app está cerrada, la tableta en reposo o su dirección ha cambiado. Abra Decaid, deje la pantalla encendida o dé una dirección fija a la tableta; la integración se reconecta sola.
+- **«Máquina no conectada»**: Decaid funciona pero la máquina está apagada o no conectada (Bluetooth o USB). Conéctela en Decaid.
+- **«El inicio desde Gladys está desactivado»**: active «Permitir que salga agua» en la configuración.
+- **«Decaid lo rechazó … No scale detected»**: Decaid está configurada para bloquear un espresso sin báscula. Conecte la báscula o cambie este ajuste en Decaid.
+- **Iniciar no hace nada**: en máquinas con controlador de grupo (GHC), el firmware puede aceptar un inicio solo desde el grupo.
+- **El peso parece incorrecto**: tare la báscula (botón **Tarar**) con una taza vacía.
+- Para informar de un problema: las versiones de Gladys, de Decaid y de la integración, el resultado de «Probar la conexión» y los registros de la integración (Integraciones → Decent Espresso).

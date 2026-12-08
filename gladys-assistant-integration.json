@@ -1,0 +1,1201 @@
+{
+  "manifest_version": 1,
+  "type": "device",
+  "name": "Decent Espresso",
+  "description": {
+    "en": "Decent Espresso machines via Decaid: live status, shots, profiles, wake and sleep.",
+    "fr": "Machines Decent Espresso via Decaid : état en direct, shots, profils, réveil et veille.",
+    "de": "Decent-Espressomaschinen über Decaid: Live-Status, Bezüge, Profile, Wecken und Schlaf.",
+    "es": "Cafeteras Decent Espresso vía Decaid: estado en directo, shots, perfiles, despertar y reposo."
+  },
+  "version": "0.1.0",
+  "docker_image": "ghcr.io/william-de71/gladys-decent-espresso:0.1.0",
+  "gladys_version": ">=5.3.0",
+  "categories": ["appliances"],
+  "keywords": [
+    "Decent",
+    "DE1",
+    "Decaid",
+    "Streamline",
+    "espresso",
+    "coffee",
+    "café",
+    "Kaffee",
+    "cafetera",
+    "barista"
+  ],
+  "cover_image": "https://raw.githubusercontent.com/William-De71/gladys-decent-espresso/main/cover.jpg",
+  "transports": ["local"],
+  "config_schema": [
+    {
+      "key": "intro",
+      "type": "section",
+      "label": {
+        "en": "Decaid, the gateway of the machine",
+        "fr": "Decaid, la passerelle de la machine",
+        "de": "Decaid, das Gateway der Maschine",
+        "es": "Decaid, la pasarela de la máquina"
+      },
+      "description": {
+        "en": "A Decent machine talks Bluetooth or USB to its tablet. The integration reaches it through Decaid, the open source app of Decent Espresso (formerly REA / Streamline Bridge), on your local network: no account, no cloud. Keep Decaid open on the tablet or computer connected to the machine and type its IP address below (Decaid → Settings shows it; port 8080 by default).",
+        "fr": "Une machine Decent communique en Bluetooth ou en USB avec sa tablette. L’intégration passe par Decaid, l’appli open source de Decent Espresso (ex-REA / Streamline Bridge), sur votre réseau local : sans compte ni cloud. Laissez Decaid ouverte sur la tablette ou l’ordinateur relié à la machine et saisissez son adresse IP ci-dessous (visible dans les réglages de Decaid ; port 8080 par défaut).",
+        "de": "Eine Decent-Maschine spricht per Bluetooth oder USB mit ihrem Tablet. Die Integration erreicht sie über Decaid, die Open-Source-App von Decent Espresso (früher REA / Streamline Bridge), im lokalen Netzwerk: ohne Konto, ohne Cloud. Lass Decaid auf dem Tablet oder Computer an der Maschine geöffnet und gib unten seine IP-Adresse ein (in den Einstellungen von Decaid; standardmäßig Port 8080).",
+        "es": "Una máquina Decent se comunica por Bluetooth o USB con su tableta. La integración la alcanza a través de Decaid, la app de código abierto de Decent Espresso (antes REA / Streamline Bridge), en su red local: sin cuenta ni nube. Deje Decaid abierta en la tableta u ordenador conectado a la máquina y escriba su dirección IP abajo (en los ajustes de Decaid; puerto 8080 por defecto)."
+      },
+      "links": [
+        {
+          "url": "https://github.com/decentespresso/reaprime",
+          "label": {
+            "en": "Decaid (open source)",
+            "fr": "Decaid (open source)",
+            "de": "Decaid (Open Source)",
+            "es": "Decaid (código abierto)"
+          }
+        },
+        {
+          "url": "https://github.com/William-De71/gladys-decent-espresso/blob/main/docs/en.md",
+          "label": {
+            "en": "Integration documentation",
+            "fr": "Documentation de l’intégration",
+            "de": "Dokumentation der Integration",
+            "es": "Documentación de la integración"
+          }
+        }
+      ]
+    },
+    {
+      "key": "gateways",
+      "type": "string",
+      "required": true,
+      "label": {
+        "en": "Address of Decaid",
+        "fr": "Adresse de Decaid",
+        "de": "Adresse von Decaid",
+        "es": "Dirección de Decaid"
+      },
+      "description": {
+        "en": "IP address of the tablet or computer; port 8080 when absent. Several: separated by commas.",
+        "fr": "Adresse IP de la tablette ou de l’ordinateur ; port 8080 si absent. Plusieurs : séparées par des virgules.",
+        "de": "IP-Adresse des Tablets oder Computers; Port 8080, wenn keiner angegeben ist. Mehrere: durch Kommas getrennt.",
+        "es": "Dirección IP de la tableta u ordenador; puerto 8080 si no se indica. Varias: separadas por comas."
+      },
+      "placeholder": {
+        "en": "192.168.1.40",
+        "fr": "192.168.1.40",
+        "de": "192.168.1.40",
+        "es": "192.168.1.40"
+      }
+    },
+    {
+      "key": "control_section",
+      "type": "section",
+      "label": {
+        "en": "Water from Gladys",
+        "fr": "Eau depuis Gladys",
+        "de": "Wasser aus Gladys",
+        "es": "Agua desde Gladys"
+      },
+      "description": {
+        "en": "By default Gladys can wake the machine up, put it to sleep, stop it, tare the scale and load a profile, but never start an espresso, hot water, a flush or steam: water flows, a cup or a jug must be in place. Turn this on only if you prepare the machine yourself before your scenes start it.",
+        "fr": "Par défaut, Gladys peut réveiller la machine, la mettre en veille, l’arrêter, tarer la balance et charger un profil, mais jamais lancer un espresso, de l’eau chaude, un rinçage ou la vapeur : l’eau coule, une tasse ou un pichet doit être en place. Activez ceci seulement si vous préparez la machine avant que vos scènes ne la lancent.",
+        "de": "Standardmäßig kann Gladys die Maschine wecken, schlafen legen, stoppen, die Waage tarieren und ein Profil laden, aber nie Espresso, Heißwasser, Spülen oder Dampf starten: Wasser fließt, Tasse oder Kännchen müssen bereitstehen. Aktiviere dies nur, wenn du die Maschine selbst vorbereitest, bevor deine Szenen sie starten.",
+        "es": "Por defecto, Gladys puede despertar la máquina, ponerla en reposo, detenerla, tarar la báscula y cargar un perfil, pero nunca iniciar un espresso, agua caliente, un enjuague o vapor: sale agua, la taza o la jarra deben estar listas. Actívelo solo si prepara usted la máquina antes de que sus escenas la inicien."
+      }
+    },
+    {
+      "key": "allow_water",
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Allow starting water",
+        "fr": "Autoriser l’écoulement d’eau",
+        "de": "Wasserfluss erlauben",
+        "es": "Permitir que salga agua"
+      },
+      "description": {
+        "en": "Espresso, hot water, flush and steam from scenes and widgets.",
+        "fr": "Espresso, eau chaude, rinçage et vapeur depuis les scènes et les widgets.",
+        "de": "Espresso, Heißwasser, Spülen und Dampf aus Szenen und Widgets.",
+        "es": "Espresso, agua caliente, enjuague y vapor desde escenas y widgets."
+      }
+    },
+    {
+      "key": "options",
+      "type": "section",
+      "label": {
+        "en": "Options",
+        "fr": "Options",
+        "de": "Optionen",
+        "es": "Opciones"
+      }
+    },
+    {
+      "key": "language",
+      "type": "select",
+      "default": "auto",
+      "label": {
+        "en": "Language of the texts",
+        "fr": "Langue des textes",
+        "de": "Sprache der Texte",
+        "es": "Idioma de los textos"
+      },
+      "description": {
+        "en": "Feature names and the texts given to scenes. Automatic: the language of the last widget shown.",
+        "fr": "Noms des fonctionnalités et textes transmis aux scènes. Automatique : la langue du dernier widget affiché.",
+        "de": "Namen der Funktionen und an Szenen übergebene Texte. Automatisch: die Sprache des zuletzt angezeigten Widgets.",
+        "es": "Nombres de las funciones y textos pasados a las escenas. Automático: el idioma del último widget mostrado."
+      },
+      "options": [
+        {
+          "value": "auto",
+          "label": {
+            "en": "Automatic",
+            "fr": "Automatique",
+            "de": "Automatisch",
+            "es": "Automático"
+          }
+        },
+        {
+          "value": "en",
+          "label": {
+            "en": "English",
+            "fr": "English",
+            "de": "English",
+            "es": "English"
+          }
+        },
+        {
+          "value": "fr",
+          "label": {
+            "en": "Français",
+            "fr": "Français",
+            "de": "Français",
+            "es": "Français"
+          }
+        },
+        {
+          "value": "de",
+          "label": {
+            "en": "Deutsch",
+            "fr": "Deutsch",
+            "de": "Deutsch",
+            "es": "Deutsch"
+          }
+        },
+        {
+          "value": "es",
+          "label": {
+            "en": "Español",
+            "fr": "Español",
+            "de": "Español",
+            "es": "Español"
+          }
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "key": "test_connection",
+      "timeout_seconds": 60,
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
+      "description": {
+        "en": "Asks each Decaid what it sees and shows the answer.",
+        "fr": "Interroge chaque Decaid et affiche ce qu’elle voit.",
+        "de": "Fragt jedes Decaid ab und zeigt, was es sieht.",
+        "es": "Consulta cada Decaid y muestra lo que ve."
+      }
+    }
+  ],
+  "widgets": [
+    {
+      "key": "machine",
+      "icon": "coffee",
+      "label": {
+        "en": "Decent machine",
+        "fr": "Machine Decent",
+        "de": "Decent-Maschine",
+        "es": "Máquina Decent"
+      },
+      "description": {
+        "en": "Status, temperature, pressure, scale and water live; wake, sleep, tare, profile, start or stop.",
+        "fr": "État, température, pression, balance, eau en direct ; réveil, veille, tare, profil, lancer, arrêter.",
+        "de": "Status, Temperatur, Druck, Waage, Wasser live; wecken, schlafen, tarieren, Profil, starten, stoppen.",
+        "es": "Estado, temperatura, presión, báscula y agua en directo; despertar, reposo, tarar, perfil, iniciar."
+      },
+      "settings": [
+        {
+          "key": "machine",
+          "type": "select",
+          "source": "devices",
+          "required": false,
+          "label": {
+            "en": "Machine",
+            "fr": "Machine",
+            "de": "Maschine",
+            "es": "Máquina"
+          },
+          "description": {
+            "en": "Empty: the first machine.",
+            "fr": "Vide : la première machine.",
+            "de": "Leer: die erste Maschine.",
+            "es": "Vacío: la primera máquina."
+          }
+        }
+      ],
+      "action_timeout_seconds": 30
+    },
+    {
+      "key": "last_shot",
+      "icon": "activity",
+      "label": {
+        "en": "Last shot",
+        "fr": "Dernier shot",
+        "de": "Letzter Bezug",
+        "es": "Último shot"
+      },
+      "description": {
+        "en": "The curve of the last shot: pressure, flow and weight, with its yield and time.",
+        "fr": "La courbe du dernier shot : pression, débit et poids, avec son rendement et sa durée.",
+        "de": "Die Kurve des letzten Bezugs: Druck, Fluss und Gewicht, mit Ertrag und Zeit.",
+        "es": "La curva del último shot: presión, caudal y peso, con su rendimiento y tiempo."
+      },
+      "settings": [
+        {
+          "key": "machine",
+          "type": "select",
+          "source": "devices",
+          "required": false,
+          "label": {
+            "en": "Machine",
+            "fr": "Machine",
+            "de": "Maschine",
+            "es": "Máquina"
+          },
+          "description": {
+            "en": "Empty: the first machine.",
+            "fr": "Vide : la première machine.",
+            "de": "Leer: die erste Maschine.",
+            "es": "Vacío: la primera máquina."
+          }
+        }
+      ],
+      "action_timeout_seconds": 30
+    },
+    {
+      "key": "profiles",
+      "icon": "list",
+      "label": {
+        "en": "Espresso profiles",
+        "fr": "Profils d’espresso",
+        "de": "Espresso-Profile",
+        "es": "Perfiles de espresso"
+      },
+      "description": {
+        "en": "The profiles of Decaid, the loaded one first, and a button to load another one.",
+        "fr": "Les profils de Decaid, celui qui est chargé en premier, et un bouton pour en charger un autre.",
+        "de": "Die Profile von Decaid, das geladene zuerst, und eine Taste zum Laden eines anderen.",
+        "es": "Los perfiles de Decaid, el cargado primero, y un botón para cargar otro."
+      },
+      "settings": [
+        {
+          "key": "machine",
+          "type": "select",
+          "source": "devices",
+          "required": false,
+          "label": {
+            "en": "Machine",
+            "fr": "Machine",
+            "de": "Maschine",
+            "es": "Máquina"
+          },
+          "description": {
+            "en": "Empty: the first machine.",
+            "fr": "Vide : la première machine.",
+            "de": "Leer: die erste Maschine.",
+            "es": "Vacío: la primera máquina."
+          }
+        }
+      ],
+      "action_timeout_seconds": 30
+    }
+  ],
+  "scene_triggers": [
+    {
+      "key": "shot_started",
+      "label": {
+        "en": "Decent: shot started",
+        "fr": "Decent : shot lancé",
+        "de": "Decent: Bezug gestartet",
+        "es": "Decent: shot iniciado"
+      },
+      "description": {
+        "en": "Preinfusion or pour begins.",
+        "fr": "La préinfusion ou l’extraction commence.",
+        "de": "Präinfusion oder Bezug beginnt.",
+        "es": "Empieza la preinfusión o la extracción."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "required": false,
+          "label": {
+            "en": "Machine",
+            "fr": "Machine",
+            "de": "Maschine",
+            "es": "Máquina"
+          },
+          "description": {
+            "en": "Leave empty for any machine.",
+            "fr": "Laissez vide pour toute machine.",
+            "de": "Leer lassen für jede Maschine.",
+            "es": "Déjelo vacío para cualquier máquina."
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "device",
+          "type": "string",
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          }
+        },
+        {
+          "key": "machine",
+          "type": "string",
+          "label": {
+            "en": "Machine name",
+            "fr": "Nom de la machine",
+            "de": "Name der Maschine",
+            "es": "Nombre de la máquina"
+          }
+        },
+        {
+          "key": "profile",
+          "type": "string",
+          "label": {
+            "en": "Profile",
+            "fr": "Profil",
+            "de": "Profil",
+            "es": "Perfil"
+          }
+        }
+      ]
+    },
+    {
+      "key": "shot_finished",
+      "label": {
+        "en": "Decent: shot finished",
+        "fr": "Decent : shot terminé",
+        "de": "Decent: Bezug beendet",
+        "es": "Decent: shot terminado"
+      },
+      "description": {
+        "en": "The shot is over and saved by Decaid: its yield, time, peak pressure and why it stopped.",
+        "fr": "Le shot est terminé et enregistré par Decaid : rendement, durée, pression maximale et raison de l’arrêt.",
+        "de": "Der Bezug ist beendet und von Decaid gespeichert: Ertrag, Zeit, Spitzendruck und Stoppgrund.",
+        "es": "El shot ha terminado y Decaid lo ha guardado: rendimiento, tiempo, presión máxima y motivo de parada."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "required": false,
+          "label": {
+            "en": "Machine",
+            "fr": "Machine",
+            "de": "Maschine",
+            "es": "Máquina"
+          },
+          "description": {
+            "en": "Leave empty for any machine.",
+            "fr": "Laissez vide pour toute machine.",
+            "de": "Leer lassen für jede Maschine.",
+            "es": "Déjelo vacío para cualquier máquina."
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "device",
+          "type": "string",
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          }
+        },
+        {
+          "key": "machine",
+          "type": "string",
+          "label": {
+            "en": "Machine name",
+            "fr": "Nom de la machine",
+            "de": "Name der Maschine",
+            "es": "Nombre de la máquina"
+          }
+        },
+        {
+          "key": "profile",
+          "type": "string",
+          "label": {
+            "en": "Profile",
+            "fr": "Profil",
+            "de": "Profil",
+            "es": "Perfil"
+          }
+        },
+        {
+          "key": "weight_g",
+          "type": "number",
+          "label": {
+            "en": "Yield (g)",
+            "fr": "Rendement (g)",
+            "de": "Ertrag (g)",
+            "es": "Rendimiento (g)"
+          }
+        },
+        {
+          "key": "duration_s",
+          "type": "number",
+          "label": {
+            "en": "Time (s)",
+            "fr": "Durée (s)",
+            "de": "Zeit (s)",
+            "es": "Tiempo (s)"
+          }
+        },
+        {
+          "key": "max_pressure_bar",
+          "type": "number",
+          "label": {
+            "en": "Peak pressure (bar)",
+            "fr": "Pression maximale (bar)",
+            "de": "Spitzendruck (bar)",
+            "es": "Presión máxima (bar)"
+          }
+        },
+        {
+          "key": "stop_reason",
+          "type": "string",
+          "label": {
+            "en": "Stop reason (targetWeight, appStop…)",
+            "fr": "Raison de l’arrêt (targetWeight, appStop…)",
+            "de": "Stoppgrund (targetWeight, appStop…)",
+            "es": "Motivo de parada (targetWeight, appStop…)"
+          }
+        },
+        {
+          "key": "summary",
+          "type": "string",
+          "label": {
+            "en": "Summary",
+            "fr": "Résumé",
+            "de": "Zusammenfassung",
+            "es": "Resumen"
+          }
+        }
+      ]
+    },
+    {
+      "key": "water_low",
+      "label": {
+        "en": "Decent: water tank empty",
+        "fr": "Decent : réservoir vide",
+        "de": "Decent: Wassertank leer",
+        "es": "Decent: depósito vacío"
+      },
+      "description": {
+        "en": "The machine stops and asks for water.",
+        "fr": "La machine s’arrête et réclame de l’eau.",
+        "de": "Die Maschine stoppt und verlangt Wasser.",
+        "es": "La máquina se detiene y pide agua."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "required": false,
+          "label": {
+            "en": "Machine",
+            "fr": "Machine",
+            "de": "Maschine",
+            "es": "Máquina"
+          },
+          "description": {
+            "en": "Leave empty for any machine.",
+            "fr": "Laissez vide pour toute machine.",
+            "de": "Leer lassen für jede Maschine.",
+            "es": "Déjelo vacío para cualquier máquina."
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "device",
+          "type": "string",
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          }
+        },
+        {
+          "key": "machine",
+          "type": "string",
+          "label": {
+            "en": "Machine name",
+            "fr": "Nom de la machine",
+            "de": "Name der Maschine",
+            "es": "Nombre de la máquina"
+          }
+        },
+        {
+          "key": "water_level_mm",
+          "type": "number",
+          "label": {
+            "en": "Water level (mm)",
+            "fr": "Niveau d’eau (mm)",
+            "de": "Wasserstand (mm)",
+            "es": "Nivel de agua (mm)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "machine_error",
+      "label": {
+        "en": "Decent: machine error",
+        "fr": "Decent : erreur de la machine",
+        "de": "Decent: Maschinenfehler",
+        "es": "Decent: error de la máquina"
+      },
+      "description": {
+        "en": "The machine reports an error (sensor, heater, water…).",
+        "fr": "La machine signale une erreur (capteur, chauffe, eau…).",
+        "de": "Die Maschine meldet einen Fehler (Sensor, Heizung, Wasser…).",
+        "es": "La máquina indica un error (sensor, calentador, agua…)."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "required": false,
+          "label": {
+            "en": "Machine",
+            "fr": "Machine",
+            "de": "Maschine",
+            "es": "Máquina"
+          },
+          "description": {
+            "en": "Leave empty for any machine.",
+            "fr": "Laissez vide pour toute machine.",
+            "de": "Leer lassen für jede Maschine.",
+            "es": "Déjelo vacío para cualquier máquina."
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "device",
+          "type": "string",
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          }
+        },
+        {
+          "key": "machine",
+          "type": "string",
+          "label": {
+            "en": "Machine name",
+            "fr": "Nom de la machine",
+            "de": "Name der Maschine",
+            "es": "Nombre de la máquina"
+          }
+        },
+        {
+          "key": "code",
+          "type": "string",
+          "label": {
+            "en": "Error code (errorTSensor…)",
+            "fr": "Code d’erreur (errorTSensor…)",
+            "de": "Fehlercode (errorTSensor…)",
+            "es": "Código de error (errorTSensor…)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "connection_changed",
+      "label": {
+        "en": "Decent: connection lost or back",
+        "fr": "Decent : connexion perdue ou rétablie",
+        "de": "Decent: Verbindung verloren oder zurück",
+        "es": "Decent: conexión perdida o recuperada"
+      },
+      "description": {
+        "en": "Decaid stops answering for 90 seconds (app closed, Wi-Fi) or answers again.",
+        "fr": "Decaid ne répond plus depuis 90 secondes (appli fermée, Wi-Fi) ou répond de nouveau.",
+        "de": "Decaid antwortet seit 90 Sekunden nicht mehr (App geschlossen, WLAN) oder antwortet wieder.",
+        "es": "Decaid deja de responder durante 90 segundos (app cerrada, Wi-Fi) o vuelve a responder."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "required": false,
+          "label": {
+            "en": "Machine",
+            "fr": "Machine",
+            "de": "Maschine",
+            "es": "Máquina"
+          },
+          "description": {
+            "en": "Leave empty for any machine.",
+            "fr": "Laissez vide pour toute machine.",
+            "de": "Leer lassen für jede Maschine.",
+            "es": "Déjelo vacío para cualquier máquina."
+          }
+        },
+        {
+          "key": "state",
+          "type": "select",
+          "required": false,
+          "label": {
+            "en": "Connection",
+            "fr": "Connexion",
+            "de": "Verbindung",
+            "es": "Conexión"
+          },
+          "description": {
+            "en": "Leave empty for both.",
+            "fr": "Laissez vide pour les deux.",
+            "de": "Leer lassen für beide.",
+            "es": "Déjelo vacío para ambos."
+          },
+          "options": [
+            {
+              "value": "lost",
+              "label": {
+                "en": "Lost",
+                "fr": "Perdue",
+                "de": "Verloren",
+                "es": "Perdida"
+              }
+            },
+            {
+              "value": "back",
+              "label": {
+                "en": "Back",
+                "fr": "Rétablie",
+                "de": "Zurück",
+                "es": "Recuperada"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "device",
+          "type": "string",
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          }
+        },
+        {
+          "key": "machine",
+          "type": "string",
+          "label": {
+            "en": "Machine name",
+            "fr": "Nom de la machine",
+            "de": "Name der Maschine",
+            "es": "Nombre de la máquina"
+          }
+        },
+        {
+          "key": "state",
+          "type": "string",
+          "label": {
+            "en": "Connection (lost / back)",
+            "fr": "Connexion (lost / back)",
+            "de": "Verbindung (lost / back)",
+            "es": "Conexión (lost / back)"
+          }
+        },
+        {
+          "key": "error",
+          "type": "string",
+          "label": {
+            "en": "Error",
+            "fr": "Erreur",
+            "de": "Fehler",
+            "es": "Error"
+          }
+        }
+      ]
+    }
+  ],
+  "scene_actions": [
+    {
+      "key": "wake_up",
+      "timeout_seconds": 30,
+      "label": {
+        "en": "Decent: wake up",
+        "fr": "Decent : réveiller",
+        "de": "Decent: aufwecken",
+        "es": "Decent: despertar"
+      },
+      "description": {
+        "en": "Wakes the machine up: it heats up for the next coffee. No water flows.",
+        "fr": "Réveille la machine : elle chauffe pour le prochain café. Aucune eau ne coule.",
+        "de": "Weckt die Maschine auf: Sie heizt für den nächsten Kaffee. Es fließt kein Wasser.",
+        "es": "Despierta la máquina: se calienta para el próximo café. No sale agua."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "required": false,
+          "label": {
+            "en": "Machine",
+            "fr": "Machine",
+            "de": "Maschine",
+            "es": "Máquina"
+          },
+          "description": {
+            "en": "Empty: the first machine.",
+            "fr": "Vide : la première machine.",
+            "de": "Leer: die erste Maschine.",
+            "es": "Vacío: la primera máquina."
+          }
+        }
+      ]
+    },
+    {
+      "key": "sleep",
+      "timeout_seconds": 30,
+      "label": {
+        "en": "Decent: put to sleep",
+        "fr": "Decent : mettre en veille",
+        "de": "Decent: schlafen legen",
+        "es": "Decent: poner en reposo"
+      },
+      "description": {
+        "en": "Puts the machine to sleep: the heaters turn off.",
+        "fr": "Met la machine en veille : les chauffes s’éteignent.",
+        "de": "Legt die Maschine schlafen: Die Heizungen gehen aus.",
+        "es": "Pone la máquina en reposo: los calentadores se apagan."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "required": false,
+          "label": {
+            "en": "Machine",
+            "fr": "Machine",
+            "de": "Maschine",
+            "es": "Máquina"
+          },
+          "description": {
+            "en": "Empty: the first machine.",
+            "fr": "Vide : la première machine.",
+            "de": "Leer: die erste Maschine.",
+            "es": "Vacío: la primera máquina."
+          }
+        }
+      ]
+    },
+    {
+      "key": "start",
+      "timeout_seconds": 30,
+      "label": {
+        "en": "Decent: start",
+        "fr": "Decent : lancer",
+        "de": "Decent: starten",
+        "es": "Decent: iniciar"
+      },
+      "description": {
+        "en": "Starts an espresso with the loaded profile, hot water, a flush or steam. Needs “Allow starting water”. Machines with a group head controller may only accept it from the group head.",
+        "fr": "Lance un espresso avec le profil chargé, de l’eau chaude, un rinçage ou la vapeur. Nécessite « Autoriser l’écoulement d’eau ». Une machine avec contrôleur de groupe peut ne l’accepter que depuis le groupe.",
+        "de": "Startet einen Espresso mit dem geladenen Profil, Heißwasser, Spülen oder Dampf. Erfordert „Wasserfluss erlauben“. Maschinen mit Gruppenkopf-Steuerung nehmen es evtl. nur am Gruppenkopf an.",
+        "es": "Inicia un espresso con el perfil cargado, agua caliente, un enjuague o vapor. Requiere «Permitir que salga agua». Las máquinas con controlador de grupo pueden aceptarlo solo desde el grupo."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "required": false,
+          "label": {
+            "en": "Machine",
+            "fr": "Machine",
+            "de": "Maschine",
+            "es": "Máquina"
+          },
+          "description": {
+            "en": "Empty: the first machine.",
+            "fr": "Vide : la première machine.",
+            "de": "Leer: die erste Maschine.",
+            "es": "Vacío: la primera máquina."
+          }
+        },
+        {
+          "key": "operation",
+          "type": "select",
+          "required": false,
+          "default": "espresso",
+          "label": {
+            "en": "Operation",
+            "fr": "Opération",
+            "de": "Vorgang",
+            "es": "Operación"
+          },
+          "description": {
+            "en": "Espresso when empty.",
+            "fr": "Espresso si vide.",
+            "de": "Espresso, wenn leer.",
+            "es": "Espresso si está vacío."
+          },
+          "options": [
+            {
+              "value": "espresso",
+              "label": {
+                "en": "Espresso",
+                "fr": "Espresso",
+                "de": "Espresso",
+                "es": "Espresso"
+              }
+            },
+            {
+              "value": "hot_water",
+              "label": {
+                "en": "Hot water",
+                "fr": "Eau chaude",
+                "de": "Heißwasser",
+                "es": "Agua caliente"
+              }
+            },
+            {
+              "value": "flush",
+              "label": {
+                "en": "Flush",
+                "fr": "Rinçage",
+                "de": "Spülen",
+                "es": "Enjuague"
+              }
+            },
+            {
+              "value": "steam",
+              "label": {
+                "en": "Steam",
+                "fr": "Vapeur",
+                "de": "Dampf",
+                "es": "Vapor"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "stop",
+      "timeout_seconds": 30,
+      "label": {
+        "en": "Decent: stop",
+        "fr": "Decent : arrêter",
+        "de": "Decent: stoppen",
+        "es": "Decent: detener"
+      },
+      "description": {
+        "en": "Stops the espresso, hot water, flush or steam under way. Does nothing when the machine is at rest.",
+        "fr": "Arrête l’espresso, l’eau chaude, le rinçage ou la vapeur en cours. Ne fait rien si la machine est au repos.",
+        "de": "Stoppt den laufenden Espresso, Heißwasser, Spülen oder Dampf. Tut nichts, wenn die Maschine ruht.",
+        "es": "Detiene el espresso, agua caliente, enjuague o vapor en curso. No hace nada si la máquina está en reposo."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "required": false,
+          "label": {
+            "en": "Machine",
+            "fr": "Machine",
+            "de": "Maschine",
+            "es": "Máquina"
+          },
+          "description": {
+            "en": "Empty: the first machine.",
+            "fr": "Vide : la première machine.",
+            "de": "Leer: die erste Maschine.",
+            "es": "Vacío: la primera máquina."
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "key": "stopped",
+          "type": "boolean",
+          "label": {
+            "en": "Something was stopped",
+            "fr": "Quelque chose a été arrêté",
+            "de": "Etwas wurde gestoppt",
+            "es": "Se detuvo algo"
+          }
+        }
+      ]
+    },
+    {
+      "key": "load_profile",
+      "timeout_seconds": 30,
+      "label": {
+        "en": "Decent: load a profile",
+        "fr": "Decent : charger un profil",
+        "de": "Decent: Profil laden",
+        "es": "Decent: cargar un perfil"
+      },
+      "description": {
+        "en": "Loads a profile of Decaid, by its title (or the beginning of it).",
+        "fr": "Charge un profil de Decaid, par son titre (ou son début).",
+        "de": "Lädt ein Profil von Decaid nach Titel (oder dessen Anfang).",
+        "es": "Carga un perfil de Decaid, por su título (o su comienzo)."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "required": false,
+          "label": {
+            "en": "Machine",
+            "fr": "Machine",
+            "de": "Maschine",
+            "es": "Máquina"
+          },
+          "description": {
+            "en": "Empty: the first machine.",
+            "fr": "Vide : la première machine.",
+            "de": "Leer: die erste Maschine.",
+            "es": "Vacío: la primera máquina."
+          }
+        },
+        {
+          "key": "profile",
+          "type": "string",
+          "required": true,
+          "label": {
+            "en": "Profile",
+            "fr": "Profil",
+            "de": "Profil",
+            "es": "Perfil"
+          },
+          "description": {
+            "en": "Its title as in Decaid. Scene variables are allowed.",
+            "fr": "Son titre tel que dans Decaid. Les variables de scène sont acceptées.",
+            "de": "Sein Titel wie in Decaid. Szenenvariablen sind erlaubt.",
+            "es": "Su título como en Decaid. Se admiten variables de escena."
+          },
+          "placeholder": {
+            "en": "Default",
+            "fr": "Default",
+            "de": "Default",
+            "es": "Default"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "key": "profile_name",
+          "type": "string",
+          "label": {
+            "en": "Profile loaded",
+            "fr": "Profil chargé",
+            "de": "Geladenes Profil",
+            "es": "Perfil cargado"
+          }
+        }
+      ]
+    },
+    {
+      "key": "tare",
+      "timeout_seconds": 30,
+      "label": {
+        "en": "Decent: tare the scale",
+        "fr": "Decent : tarer la balance",
+        "de": "Decent: Waage tarieren",
+        "es": "Decent: tarar la báscula"
+      },
+      "description": {
+        "en": "Tares the scale connected to Decaid.",
+        "fr": "Tare la balance connectée à Decaid.",
+        "de": "Tariert die mit Decaid verbundene Waage.",
+        "es": "Tara la báscula conectada a Decaid."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "required": false,
+          "label": {
+            "en": "Machine",
+            "fr": "Machine",
+            "de": "Maschine",
+            "es": "Máquina"
+          },
+          "description": {
+            "en": "Empty: the first machine.",
+            "fr": "Vide : la première machine.",
+            "de": "Leer: die erste Maschine.",
+            "es": "Vacío: la primera máquina."
+          }
+        }
+      ]
+    },
+    {
+      "key": "last_shot",
+      "timeout_seconds": 30,
+      "label": {
+        "en": "Decent: read the last shot",
+        "fr": "Decent : lire le dernier shot",
+        "de": "Decent: letzten Bezug lesen",
+        "es": "Decent: leer el último shot"
+      },
+      "description": {
+        "en": "The last shot saved by Decaid, for a message or a spoken answer.",
+        "fr": "Le dernier shot enregistré par Decaid, pour un message ou une réponse vocale.",
+        "de": "Der letzte von Decaid gespeicherte Bezug, für eine Nachricht oder eine Sprachantwort.",
+        "es": "El último shot guardado por Decaid, para un mensaje o una respuesta de voz."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "required": false,
+          "label": {
+            "en": "Machine",
+            "fr": "Machine",
+            "de": "Maschine",
+            "es": "Máquina"
+          },
+          "description": {
+            "en": "Empty: the first machine.",
+            "fr": "Vide : la première machine.",
+            "de": "Leer: die erste Maschine.",
+            "es": "Vacío: la primera máquina."
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "key": "found",
+          "type": "boolean",
+          "label": {
+            "en": "Found",
+            "fr": "Trouvé",
+            "de": "Gefunden",
+            "es": "Encontrado"
+          }
+        },
+        {
+          "key": "profile",
+          "type": "string",
+          "label": {
+            "en": "Profile",
+            "fr": "Profil",
+            "de": "Profil",
+            "es": "Perfil"
+          }
+        },
+        {
+          "key": "weight_g",
+          "type": "number",
+          "label": {
+            "en": "Yield (g)",
+            "fr": "Rendement (g)",
+            "de": "Ertrag (g)",
+            "es": "Rendimiento (g)"
+          }
+        },
+        {
+          "key": "duration_s",
+          "type": "number",
+          "label": {
+            "en": "Time (s)",
+            "fr": "Durée (s)",
+            "de": "Zeit (s)",
+            "es": "Tiempo (s)"
+          }
+        },
+        {
+          "key": "max_pressure_bar",
+          "type": "number",
+          "label": {
+            "en": "Peak pressure (bar)",
+            "fr": "Pression maximale (bar)",
+            "de": "Spitzendruck (bar)",
+            "es": "Presión máxima (bar)"
+          }
+        },
+        {
+          "key": "stop_reason",
+          "type": "string",
+          "label": {
+            "en": "Stop reason",
+            "fr": "Raison de l’arrêt",
+            "de": "Stoppgrund",
+            "es": "Motivo de parada"
+          }
+        },
+        {
+          "key": "minutes_ago",
+          "type": "number",
+          "label": {
+            "en": "Minutes ago",
+            "fr": "Il y a (minutes)",
+            "de": "Vor (Minuten)",
+            "es": "Hace (minutos)"
+          }
+        },
+        {
+          "key": "summary",
+          "type": "string",
+          "label": {
+            "en": "Summary",
+            "fr": "Résumé",
+            "de": "Zusammenfassung",
+            "es": "Resumen"
+          }
+        }
+      ]
+    }
+  ]
+}

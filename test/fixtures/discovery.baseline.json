@@ -1,0 +1,440 @@
+{
+  "devices": {
+    "machine": {
+      "external_id": "ext:test-integration:machine:de1-4242",
+      "should_poll": false,
+      "params": ["DECAID_HOST", "DECAID_PORT", "DECENT_SERIAL"],
+      "features": [
+        {
+          "external_id": "ext:test-integration:machine:de1-4242:status",
+          "category": "text",
+          "type": "text",
+          "min": 0,
+          "max": 0,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:machine:de1-4242:awake",
+          "category": "switch",
+          "type": "binary",
+          "min": 0,
+          "max": 1,
+          "read_only": false,
+          "has_feedback": true,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:machine:de1-4242:profile",
+          "category": "text",
+          "type": "text",
+          "min": 0,
+          "max": 0,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:machine:de1-4242:group_temperature",
+          "category": "temperature-sensor",
+          "type": "decimal",
+          "unit": "celsius",
+          "min": 0,
+          "max": 120,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:machine:de1-4242:steam_temperature",
+          "category": "temperature-sensor",
+          "type": "decimal",
+          "unit": "celsius",
+          "min": 0,
+          "max": 200,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:machine:de1-4242:pressure",
+          "category": "pressure-sensor",
+          "type": "decimal",
+          "unit": "bar",
+          "min": 0,
+          "max": 16,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:machine:de1-4242:weight",
+          "category": "counter-sensor",
+          "type": "decimal",
+          "min": -100,
+          "max": 3000,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:machine:de1-4242:water_level",
+          "category": "counter-sensor",
+          "type": "integer",
+          "min": 0,
+          "max": 100,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:machine:de1-4242:last_shot_weight",
+          "category": "counter-sensor",
+          "type": "decimal",
+          "min": 0,
+          "max": 2000,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:machine:de1-4242:last_shot_duration",
+          "category": "duration",
+          "type": "decimal",
+          "unit": "seconds",
+          "min": 0,
+          "max": 3600,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:machine:de1-4242:total_shots",
+          "category": "counter-sensor",
+          "type": "integer",
+          "min": 0,
+          "max": 1000000,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        }
+      ]
+    }
+  },
+  "manifest": {
+    "config_schema": [
+      {
+        "key": "intro",
+        "type": "section"
+      },
+      {
+        "key": "gateways",
+        "type": "string"
+      },
+      {
+        "key": "control_section",
+        "type": "section"
+      },
+      {
+        "key": "allow_water",
+        "type": "boolean"
+      },
+      {
+        "key": "options",
+        "type": "section"
+      },
+      {
+        "key": "language",
+        "type": "select"
+      }
+    ],
+    "config_options": {
+      "language": ["auto", "en", "fr", "de", "es"]
+    },
+    "actions": ["test_connection"],
+    "widgets": [
+      {
+        "key": "machine",
+        "settings": ["machine"]
+      },
+      {
+        "key": "last_shot",
+        "settings": ["machine"]
+      },
+      {
+        "key": "profiles",
+        "settings": ["machine"]
+      }
+    ],
+    "widget_actions": ["wake_up", "sleep", "tare", "load_profile", "start", "stop"],
+    "scene_triggers": [
+      {
+        "key": "shot_started",
+        "fields": [
+          {
+            "key": "device",
+            "options": []
+          }
+        ],
+        "variables": [
+          {
+            "key": "device",
+            "type": "string"
+          },
+          {
+            "key": "machine",
+            "type": "string"
+          },
+          {
+            "key": "profile",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "key": "shot_finished",
+        "fields": [
+          {
+            "key": "device",
+            "options": []
+          }
+        ],
+        "variables": [
+          {
+            "key": "device",
+            "type": "string"
+          },
+          {
+            "key": "machine",
+            "type": "string"
+          },
+          {
+            "key": "profile",
+            "type": "string"
+          },
+          {
+            "key": "weight_g",
+            "type": "number"
+          },
+          {
+            "key": "duration_s",
+            "type": "number"
+          },
+          {
+            "key": "max_pressure_bar",
+            "type": "number"
+          },
+          {
+            "key": "stop_reason",
+            "type": "string"
+          },
+          {
+            "key": "summary",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "key": "water_low",
+        "fields": [
+          {
+            "key": "device",
+            "options": []
+          }
+        ],
+        "variables": [
+          {
+            "key": "device",
+            "type": "string"
+          },
+          {
+            "key": "machine",
+            "type": "string"
+          },
+          {
+            "key": "water_level_mm",
+            "type": "number"
+          }
+        ]
+      },
+      {
+        "key": "machine_error",
+        "fields": [
+          {
+            "key": "device",
+            "options": []
+          }
+        ],
+        "variables": [
+          {
+            "key": "device",
+            "type": "string"
+          },
+          {
+            "key": "machine",
+            "type": "string"
+          },
+          {
+            "key": "code",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "key": "connection_changed",
+        "fields": [
+          {
+            "key": "device",
+            "options": []
+          },
+          {
+            "key": "state",
+            "options": ["lost", "back"]
+          }
+        ],
+        "variables": [
+          {
+            "key": "device",
+            "type": "string"
+          },
+          {
+            "key": "machine",
+            "type": "string"
+          },
+          {
+            "key": "state",
+            "type": "string"
+          },
+          {
+            "key": "error",
+            "type": "string"
+          }
+        ]
+      }
+    ],
+    "scene_actions": [
+      {
+        "key": "wake_up",
+        "fields": [
+          {
+            "key": "device",
+            "options": []
+          }
+        ],
+        "outputs": []
+      },
+      {
+        "key": "sleep",
+        "fields": [
+          {
+            "key": "device",
+            "options": []
+          }
+        ],
+        "outputs": []
+      },
+      {
+        "key": "start",
+        "fields": [
+          {
+            "key": "device",
+            "options": []
+          },
+          {
+            "key": "operation",
+            "options": ["espresso", "hot_water", "flush", "steam"]
+          }
+        ],
+        "outputs": []
+      },
+      {
+        "key": "stop",
+        "fields": [
+          {
+            "key": "device",
+            "options": []
+          }
+        ],
+        "outputs": [
+          {
+            "key": "stopped",
+            "type": "boolean"
+          }
+        ]
+      },
+      {
+        "key": "load_profile",
+        "fields": [
+          {
+            "key": "device",
+            "options": []
+          },
+          {
+            "key": "profile",
+            "options": []
+          }
+        ],
+        "outputs": [
+          {
+            "key": "profile_name",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "key": "tare",
+        "fields": [
+          {
+            "key": "device",
+            "options": []
+          }
+        ],
+        "outputs": []
+      },
+      {
+        "key": "last_shot",
+        "fields": [
+          {
+            "key": "device",
+            "options": []
+          }
+        ],
+        "outputs": [
+          {
+            "key": "found",
+            "type": "boolean"
+          },
+          {
+            "key": "profile",
+            "type": "string"
+          },
+          {
+            "key": "weight_g",
+            "type": "number"
+          },
+          {
+            "key": "duration_s",
+            "type": "number"
+          },
+          {
+            "key": "max_pressure_bar",
+            "type": "number"
+          },
+          {
+            "key": "stop_reason",
+            "type": "string"
+          },
+          {
+            "key": "minutes_ago",
+            "type": "number"
+          },
+          {
+            "key": "summary",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  }
+}

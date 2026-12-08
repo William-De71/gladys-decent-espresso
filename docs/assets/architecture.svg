@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="320" viewBox="0 0 960 320">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs>
+  <rect width="960" height="320" fill="#ffffff"/>
+  <g font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle">
+    <rect x="15" y="80" width="180" height="140" rx="14" fill="#e8f1fb" stroke="#2f6fb5" stroke-width="2"/>
+    <text x="105" y="118" font-size="18" font-weight="bold" fill="#1f2328">Gladys Assistant</text>
+    <text x="105" y="148" font-size="14" fill="#57606a">devices, scenes,</text>
+    <text x="105" y="168" font-size="14" fill="#57606a">widgets</text>
+    <rect x="275" y="80" width="200" height="140" rx="14" fill="#eef8f0" stroke="#1a7f37" stroke-width="2"/>
+    <text x="375" y="110" font-size="14" font-weight="bold" fill="#1f2328">gladys-decent-espresso</text>
+    <text x="375" y="135" font-size="14" fill="#57606a">Docker container</text>
+    <text x="375" y="155" font-size="14" fill="#57606a">live frames → states,</text>
+    <text x="375" y="175" font-size="14" fill="#57606a">shots, triggers;</text>
+    <text x="375" y="195" font-size="14" fill="#57606a">commands; /data</text>
+    <rect x="555" y="50" width="200" height="200" rx="14" fill="#f6f1ec" stroke="#8a5a32" stroke-width="2"/>
+    <text x="655" y="82" font-size="17" font-weight="bold" fill="#1f2328">Decaid</text>
+    <text x="655" y="106" font-size="14" fill="#57606a">open source app of</text>
+    <text x="655" y="126" font-size="14" fill="#57606a">Decent Espresso, on a</text>
+    <text x="655" y="146" font-size="14" fill="#57606a">tablet or computer,</text>
+    <text x="655" y="166" font-size="14" fill="#57606a">port 8080, no account</text>
+    <text x="655" y="198" font-size="14" fill="#1f2328">profiles · shot history</text>
+    <text x="655" y="220" font-size="14" fill="#1f2328">scale · workflow</text>
+    <rect x="830" y="90" width="115" height="120" rx="14" fill="#f3f0fa" stroke="#6e40c9" stroke-width="2"/>
+    <text x="887" y="130" font-size="16" font-weight="bold" fill="#1f2328">DE1</text>
+    <text x="887" y="155" font-size="13" fill="#57606a">espresso</text>
+    <text x="887" y="173" font-size="13" fill="#57606a">machine</text>
+    <path d="M200 150 H270" stroke="#57606a" stroke-width="2" marker-start="url(#a)" marker-end="url(#a)"/>
+    <text x="235" y="130" font-size="12" fill="#57606a">REST</text>
+    <text x="235" y="175" font-size="12" fill="#57606a">+ WebSocket</text>
+    <path d="M480 150 H550" stroke="#57606a" stroke-width="2" marker-start="url(#a)" marker-end="url(#a)"/>
+    <text x="515" y="130" font-size="12" fill="#57606a">/api/v1</text>
+    <text x="515" y="175" font-size="12" fill="#57606a">/ws/v1</text>
+    <path d="M760 150 H825" stroke="#57606a" stroke-width="2" marker-start="url(#a)" marker-end="url(#a)"/>
+    <text x="792" y="130" font-size="12" fill="#57606a">Bluetooth</text>
+    <text x="792" y="175" font-size="12" fill="#57606a">or USB</text>
+    <text x="480" y="280" font-size="12" fill="#57606a">The address of Decaid is typed in the configuration (Decaid announces nothing on the network)</text>
+    <text x="480" y="308" font-size="12" fill="#8c959f">illustration</text>
+  </g>
+</svg>
