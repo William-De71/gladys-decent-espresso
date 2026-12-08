@@ -5,7 +5,7 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions
 follow [Semantic Versioning](https://semver.org/). This file is generated at
 each release from the Conventional Commits: do not edit it by hand.
 
-## [0.1.0] - unreleased
+## [0.1.0] - 2026-12-08
 
 ### Added
 
@@ -16,3 +16,5 @@ each release from the Conventional Commits: do not edit it by hand.
 - Starting water is off by default: "Allow starting water" in the configuration.
 - Dashboard widgets: the Decent machine (tiles, status, water, Wake up or Sleep, Tare, Load a profile, Espresso or Stop), the curve of the last shot, the profiles of Decaid.
 - English, French, German and Spanish everywhere: settings, devices, widgets, scenes and documentation.
+
+[0.1.0]: https://github.com/William-De71/gladys-decent-espresso/releases/tag/v0.1.0
